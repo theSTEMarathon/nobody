@@ -1,12 +1,706 @@
-<DOCTYPE html>
-<html>
-     <head>
-          <title>My Website</<title>
-      </head>
-      <body>
-           <h1>Welcome to scribbly,Remeber less achieve more</h1>
-           <p>Test Para</p>
-           <button>Test Button</button>
-           <img src="https://chatgpt.com/s/m_6b1f84418bb08191bab54efb719779fe" alt="App logo">
-        </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>Scribbly — tasks, notes & reminders</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true"><svg class="scribbly-logo" viewBox="0 0 64 64"><path class="logo-crown" d="m18 15 2-9 8 7 5-11 5 11 8-6 1 10"/><path class="logo-scribble" d="M12 33C15 15 48 12 53 29c5 16-11 29-27 25C11 51 8 41 12 33Z"/><path class="logo-face" d="M17 32c3-12 26-17 34-3 7 13-4 23-16 24-13 1-22-7-18-21Z"/><path class="logo-eye" d="M26 34v1m13-1v1"/><path class="logo-smile" d="M29 41c3 4 7 4 10 0"/></svg></span> Scribbly</h1>
+      <div class="topbar-actions">
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab active" data-page="home" type="button">Tasks</button>
+          <button class="tab" data-page="calendar" type="button">Calendar</button>
+          <button class="tab" data-page="notes" type="button">Notes</button>
+          <button class="tab" data-page="trackers" type="button">Trackers</button>
+        </nav>
+        <button class="bell-btn" id="bellBtn" type="button" aria-label="Notification settings" title="Turn on alerts">🔔</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-home" aria-label="Tasks">
+      <div class="welcome">
+        <span class="welcome-eyebrow">A little help from Mr. Scribble</span>
+        <h2 id="greeting">Hello!</h2>
+        <p id="subGreeting"></p>
+        <div class="welcome-mascot" aria-label="Mr. Scribble, your friendly doodle mascot"><svg class="scribbly-mascot" viewBox="0 0 300 250" role="img" aria-label="Mr. Scribble, a smiling pastel doodle with a crown and checklist"><ellipse class="mascot-shadow" cx="145" cy="229" rx="91" ry="10"/><path class="mascot-star" d="m30 77 5-15 6 15 14 5-14 5-6 14-5-14-13-5Zm28 31 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z"/><g class="mascot-board" transform="rotate(12 247 148)"><rect x="218" y="91" width="57" height="100" rx="9"/><path d="M233 98v-7a7 7 0 0 1 14 0v7m11 0v-7a7 7 0 0 1 14 0v7"/><path class="board-check" d="m228 121 5 5 9-11m-14 28 5 5 9-11m-14 27 5 5 9-11"/><path class="board-line" d="M251 120h14m-14 28h14m-14 28h9"/><circle class="board-ring" cx="278" cy="145" r="6"/></g><path class="mascot-leg" d="m112 184-9 39m56-39 17 39"/><path class="mascot-foot" d="M102 221c-13-7-24-1-19 7 4 6 21 7 29 1m64-2c10-9 23-6 21 2-2 7-17 11-28 6"/><path class="scribble-line pink" d="M68 124C41 92 91 58 137 57c43-1 66 22 81 44M61 139C37 112 81 70 126 69c49-1 74 24 91 44M72 158c-25-21-9-62 40-82 49-20 84 5 101 26"/><path class="scribble-line blue" d="M72 103C94 68 153 51 195 73c31 17 31 47 8 68M57 145c26 23 53 21 81 10 32-13 57-10 72 8M84 178c26 14 56 6 78-5 20-10 36-10 49-1"/><path class="scribble-line sage" d="M56 129C68 94 106 68 151 63c35-4 62 13 69 35M69 163c13 20 43 27 72 16 31-12 52-30 78-24M82 94c25-29 67-41 96-30"/><path class="scribble-line pink" d="M74 116c-8-14 8-30 25-34 20-5 36 4 48-2 15-8 28-17 43-8 12 7 8 20 22 28m-143 42c-8-10-5-22 7-29m106 47c14 4 28-4 35-15M93 187c-7-7-5-16 4-22"/><path class="scribble-line blue" d="M66 121c6-12 16-20 28-25m-6 79c12 10 28 12 41 8m67-79c11 6 17 15 18 25m-35 57c13-2 24-8 31-16"/><path class="scribble-line sage" d="M83 89c13-12 28-18 43-20m52 1c12 2 21 8 29 17M62 149c-3 10 2 20 10 25m89 13c10-1 18-4 26-10"/><path class="mascot-body" d="M79 125c0-34 28-56 71-56s71 22 71 56-28 56-71 56-71-22-71-56Z"/><path class="scribble-line pink potato-stroke" d="M78 119c-5-16 8-33 27-39 12-12 31-16 46-9 16-8 36-3 45 10 18 2 30 16 27 31 11 12 10 27 1 38-1 17-15 28-30 28-13 12-31 11-44 3-15 8-33 4-42-7-17 3-30-8-30-23-12-8-11-25 0-35Z"/><path class="scribble-line blue potato-stroke" d="M74 124c-4-19 11-35 29-42 14-12 31-14 48-7 17-8 36-2 47 12 16 3 26 17 23 31 10 12 8 28-3 37-3 17-18 26-33 25-14 10-31 8-43 0-16 7-32 1-40-11-16 1-27-11-25-26-10-7-11-19-3-29Z"/><path class="scribble-line pink" d="M70 131c22-25 57-44 89-43 25 0 48 16 67 29M77 158c26-20 53-29 81-24 27 5 42 20 67 12M92 181c22-18 48-24 70-17"/><path class="scribble-line sage" d="M80 105c29-27 58-33 89-22 18 6 32 19 51 20M77 169c17 16 44 15 67 3 24-12 48-17 70-8"/><g class="scribble-extra" aria-hidden="true"><path class="pink" d="M69 111c-12-13-5-29 10-38 12-7 26-7 36-13m-56 57c-9-12-2-28 7-37m139 10c14-8 27 0 31 12 3 9-1 17-8 24m-157 46c-10 12-5 27 8 34 8 4 15 5 24 4m108-2c13 8 27 5 34-6 6-9 3-19-4-25"/><path class="blue" d="M78 81c15-13 32-18 47-17m60 5c14 2 27 9 35 19M58 135c-5 12-2 23 7 31m160-7c8 10 7 22-2 30-7 7-17 8-27 5"/><path class="sage" d="M89 65c14-9 28-13 43-13 10 0 18 2 26 5m-95 99c-4 12 2 23 14 28m136-82c8 8 10 18 6 27m-68 84c15 2 27-1 39-8"/></g><path class="mascot-crown" d="m101 53-10-18 19 8 7-26 12 22 17-15-1 26"/><circle class="mascot-eye" cx="131" cy="111" r="3.5"/><circle class="mascot-eye" cx="165" cy="109" r="3.5"/><path class="mascot-blush" d="m104 132-7 9m14-7-6 10m88-9 7 6"/><path class="mascot-smile" d="M137 128c5 8 14 11 23 4"/></svg><b>hi!</b></div>
+      </div>
+      <div class="stats" aria-label="Task totals">
+        <div class="stat"><strong id="statPending">00</strong><span>To do</span></div>
+        <div class="stat"><strong id="statDone">00</strong><span>Completed</span></div>
+      </div>
+      <div class="section-heading">
+        <h2>Your tasks</h2>
+        <button class="primary-btn" type="button" data-action="new-task">＋ New task</button>
+      </div>
+      <div class="filter-row" aria-label="Filter tasks">
+        <button class="chip active" type="button" data-filter="pending">To do</button>
+        <button class="chip" type="button" data-filter="done">Completed</button>
+        <button class="chip" type="button" data-filter="all">All</button>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+
+    <section class="page" id="page-calendar" aria-label="Calendar">
+      <div class="calendar-layout">
+        <div class="panel">
+          <div class="section-heading" style="margin-top:0">
+            <div class="calendar-nav">
+              <button type="button" data-action="cal-prev" aria-label="Previous month">‹</button>
+              <h2 id="calTitle"></h2>
+              <button type="button" data-action="cal-next" aria-label="Next month">›</button>
+            </div>
+            <button class="secondary-btn" type="button" data-action="new-reminder">＋ Reminder</button>
+          </div>
+          <div class="calendar-grid" aria-hidden="true">
+            <span class="weekday">Su</span><span class="weekday">Mo</span><span class="weekday">Tu</span>
+            <span class="weekday">We</span><span class="weekday">Th</span><span class="weekday">Fr</span><span class="weekday">Sa</span>
+          </div>
+          <div class="calendar-grid" id="calGrid"></div>
+        </div>
+        <div class="calendar-side">
+          <section class="panel">
+            <div class="section-heading" style="margin-top:0"><h3 id="dayTitle">Today</h3><button class="secondary-btn" type="button" data-action="new-task-day">＋ Add</button></div>
+            <ul class="task-list" id="dayList"></ul>
+          </section>
+          <section class="panel">
+            <h3>Coming up</h3>
+            <ul class="task-list" id="upcomingList"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-notes" aria-label="Notes">
+      <div class="section-heading"><h2>Your notes</h2><button class="primary-btn" type="button" data-action="new-note">＋ New note</button></div>
+      <div class="notes-toolbar"><input id="noteSearch" type="search" placeholder="Search notes…" aria-label="Search notes"></div>
+      <p class="empty-msg" id="notesEmpty">No notes yet. Add one to capture an idea.</p>
+      <div class="notes-grid" id="notesGrid"></div>
+    </section>
+
+    <section class="page trackers-page" id="page-trackers" aria-label="Personal trackers">
+      <div class="section-heading tracker-heading">
+        <div><h2>Little life trackers</h2><p class="tracker-intro">Gentle check-ins for your money and screen time.</p></div>
+      </div>
+      <div class="tracker-grid">
+        <section class="panel tracker-card" aria-labelledby="spendingTitle">
+          <div class="tracker-card-heading"><div><span class="tracker-emoji" aria-hidden="true">🌷</span><h3 id="spendingTitle">Spending tracker</h3></div><div class="tracker-total"><strong id="spendingTotal">$0.00</strong><span>This month</span></div></div>
+          <form id="spendingForm" class="tracker-form">
+            <label>Amount<input id="spendAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label>Category<select id="spendCategory"><option>Food</option><option>Home</option><option>Travel</option><option>Fun</option><option>Shopping</option><option>Other</option></select></label>
+            <label>Date<input id="spendDate" type="date" required></label>
+            <label>Note<input id="spendNote" type="text" maxlength="100" placeholder="Optional"></label>
+            <button class="primary-btn tracker-submit" type="submit">＋ Add spending</button>
+          </form>
+          <h4 class="tracker-list-title">Recent spending</h4>
+          <ul class="tracker-list" id="spendingList"></ul>
+        </section>
+        <section class="panel tracker-card" aria-labelledby="screenTitle">
+          <div class="tracker-card-heading"><div><span class="tracker-emoji" aria-hidden="true">🌼</span><h3 id="screenTitle">Screen time</h3></div><div class="tracker-total"><strong id="screenTotal">0 min</strong><span>Today</span></div></div>
+          <form id="screenForm" class="tracker-form">
+            <label>Minutes<input id="screenMinutes" type="number" min="1" max="1440" step="1" required placeholder="30"></label>
+            <label>App or activity<input id="screenActivity" type="text" maxlength="100" placeholder="e.g. Social media"></label>
+            <label>Date<input id="screenDate" type="date" required></label>
+            <button class="primary-btn tracker-submit" type="submit">＋ Log screen time</button>
+          </form>
+          <h4 class="tracker-list-title">Recent screen time</h4>
+          <ul class="tracker-list" id="screenList"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="taskModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-card">
+      <div class="modal-heading"><h2 id="taskModalTitle">New task</h2><button class="close-btn" type="button" data-action="close-modal" aria-label="Close">×</button></div>
+      <form id="taskForm">
+        <div class="form-fields">
+          <label>Task name<input id="tTitle" type="text" required maxlength="180" placeholder="What needs doing?"></label>
+          <label>Details<textarea id="tDetails" rows="3" placeholder="Add a little more detail…"></textarea></label>
+          <div class="form-row">
+            <label>Due date<input id="tDate" type="date"></label>
+            <label>Time<input id="tTime" type="time"></label>
+          </div>
+          <label>Reminder<select id="tRemind"><option value="">No reminder</option><option value="0">At the due time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+        </div>
+        <div class="form-actions">
+          <button class="danger-btn" id="tDelete" type="button">Delete</button>
+          <div class="form-actions-right"><button class="secondary-btn" type="button" data-action="close-modal">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="noteModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-card">
+      <div class="modal-heading"><h2 id="noteModalTitle">New note</h2><button class="close-btn" type="button" data-action="close-modal" aria-label="Close">×</button></div>
+      <form id="noteForm">
+        <div class="form-fields">
+          <label>Title<input id="nTitle" type="text" maxlength="120" placeholder="Note title"></label>
+          <label>Note<textarea id="nBody" rows="7" placeholder="Write something down…"></textarea></label>
+          <div><span class="muted">Colour</span><div class="color-picker" id="noteColors"></div></div>
+        </div>
+        <div class="form-actions">
+          <button class="danger-btn" id="nDelete" type="button">Delete</button>
+          <div class="form-actions-right"><button class="secondary-btn" type="button" data-action="close-modal">Cancel</button><button class="primary-btn" type="submit">Save note</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script>
+/* =========================================================
+   Scribbly – tasks, notes, calendar and reminders
+   Data is saved in the browser (localStorage).
+   ========================================================= */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/* ---------- storage ---------- */
+const memory = {};
+const store = {
+    get(key, fallback) {
+        try {
+            const v = localStorage.getItem(key);
+            return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+            return key in memory ? memory[key] : fallback;
+        }
+    },
+    set(key, value) {
+        memory[key] = value;
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage blocked */ }
+    }
+};
+
+let tasks = store.get("scribbly.tasks", []);
+let notes = store.get("scribbly.notes", []);
+let spending = store.get("scribbly.spending", []);
+let screenLogs = store.get("scribbly.screenLogs", []);
+const saveTasks = () => store.set("scribbly.tasks", tasks);
+const saveNotes = () => store.set("scribbly.notes", notes);
+const saveSpending = () => store.set("scribbly.spending", spending);
+const saveScreenLogs = () => store.set("scribbly.screenLogs", screenLogs);
+
+/* ---------- helpers ---------- */
+const pad = n => String(n).padStart(2, "0");
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayKey = () => keyOf(new Date());
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function parseKey(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d);
+}
+
+function prettyDate(key) {
+    const d = parseKey(key);
+    return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+}
+
+function prettyTime(t) {
+    if (!t) return "";
+    const [h, m] = t.split(":").map(Number);
+    return `${h % 12 || 12}:${pad(m)} ${h >= 12 ? "PM" : "AM"}`;
+}
+
+/* ---------- tabs ---------- */
+function showPage(name) {
+    $$(".page").forEach(p => p.classList.toggle("active", p.id === `page-${name}`));
+    $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.page === name));
+    renderAll();
+}
+
+/* =========================================================
+   TASKS
+   ========================================================= */
+let filter = "pending";
+
+function dueLabel(t) {
+    if (!t.due) return "";
+    const today = todayKey();
+    const tomorrow = keyOf(new Date(Date.now() + 86400000));
+    let text, cls = "";
+    if (t.due === today) { text = "Today"; cls = "today"; }
+    else if (t.due === tomorrow) text = "Tomorrow";
+    else text = prettyDate(t.due);
+    if (!t.done && (t.due < today || (t.due === today && t.time && t.time < nowHM()))) cls = "late";
+    return `<span class="${cls}">📅 ${text}${t.time ? " · " + prettyTime(t.time) : ""}</span>`;
+}
+
+function nowHM() {
+    const n = new Date();
+    return `${pad(n.getHours())}:${pad(n.getMinutes())}`;
+}
+
+function taskHTML(t) {
+    return `
+    <li class="task ${t.done ? "done" : ""}" data-id="${t.id}">
+        <button class="check" data-action="toggle" aria-label="${t.done ? "Mark as to do" : "Mark as completed"}" aria-pressed="${t.done}"></button>
+        <div class="task-body" data-action="edit-task">
+            <div class="task-title">${esc(t.title)}</div>
+            <div class="task-meta">
+                ${dueLabel(t)}
+                ${t.remind !== "" && t.due ? "<span>🔔</span>" : ""}
+                ${t.details ? "<span>📝 info</span>" : ""}
+            </div>
+        </div>
+        <button class="icon-btn ${t.star ? "starred" : ""}" data-action="star" aria-label="Star">${t.star ? "★" : "☆"}</button>
+        <button class="icon-btn" data-action="delete-task" aria-label="Delete">🗑</button>
+    </li>`;
+}
+
+function sortTasks(list) {
+    return [...list].sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        if (!!b.star !== !!a.star) return b.star ? 1 : -1;
+        const ka = (a.due || "9999-99-99") + (a.time || "99:99");
+        const kb = (b.due || "9999-99-99") + (b.time || "99:99");
+        return ka.localeCompare(kb);
+    });
+}
+
+function renderHome() {
+    const pending = tasks.filter(t => !t.done).length;
+    const done = tasks.filter(t => t.done).length;
+    $("#statPending").textContent = pad(pending);
+    $("#statDone").textContent = pad(done);
+
+    const h = new Date().getHours();
+    $("#greeting").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + "! 👋";
+    $("#subGreeting").textContent = pending === 0
+        ? (tasks.length ? "All done. Time to relax! 🌿" : "Add your first task and let's begin.")
+        : `You have ${pending} thing${pending === 1 ? "" : "s"} to do. We've got this!`;
+
+    let list = tasks;
+    if (filter === "pending") list = tasks.filter(t => !t.done);
+    if (filter === "done") list = tasks.filter(t => t.done);
+    list = sortTasks(list);
+
+    const msg = filter === "done" ? "Nothing completed yet." : filter === "pending" ? "No pending tasks. 🎉" : "No tasks yet. Add one below!";
+    $("#taskList").innerHTML = list.length ? list.map(taskHTML).join("") : `<li class="empty-msg">${msg}</li>`;
+}
+
+/* ---------- task modal ---------- */
+let editingTaskId = null;
+
+function openTaskModal(task, presetDate) {
+    editingTaskId = task ? task.id : null;
+    $("#taskModalTitle").textContent = task ? "Edit task" : "New task";
+    $("#tTitle").value = task ? task.title : "";
+    $("#tDetails").value = task ? task.details : "";
+    $("#tDate").value = task ? task.due : (presetDate || "");
+    $("#tTime").value = task ? task.time : "";
+    $("#tRemind").value = task ? task.remind : "";
+    $("#tDelete").style.display = task ? "" : "none";
+    openModal("#taskModal");
+    setTimeout(() => $("#tTitle").focus(), 50);
+}
+
+$("#taskForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const title = $("#tTitle").value.trim();
+    if (!title) return;
+
+    const data = {
+        title,
+        details: $("#tDetails").value.trim(),
+        due: $("#tDate").value,
+        time: $("#tTime").value,
+        remind: $("#tRemind").value
+    };
+
+    // a reminder needs a date, so default to today if one was chosen
+    if (data.remind !== "" && !data.due) data.due = todayKey();
+
+    if (editingTaskId) {
+        const t = tasks.find(x => x.id === editingTaskId);
+        const changed = t.due !== data.due || t.time !== data.time || t.remind !== data.remind;
+        Object.assign(t, data);
+        if (changed) { t.notified = false; t.snoozeUntil = null; }
+    } else {
+        tasks.push({ id: uid(), done: false, star: false, notified: false, snoozeUntil: null, ...data });
+    }
+
+    saveTasks();
+    closeModals();
+    renderAll();
+
+    if (data.remind !== "") {
+        ensureNotificationPermission();
+        toast("Reminder saved", `We'll alert you for “${title}”.`, "info", 3000);
+    }
+});
+
+$("#tDelete").addEventListener("click", () => {
+    if (editingTaskId) deleteTask(editingTaskId);
+    closeModals();
+});
+
+function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    renderAll();
+}
+
+/* =========================================================
+   CALENDAR
+   ========================================================= */
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDay = todayKey();
+
+function renderCalendar() {
+    $("#calTitle").textContent = `${MONTHS[calMonth]} ${calYear}`;
+
+    const first = new Date(calYear, calMonth, 1).getDay();
+    const total = new Date(calYear, calMonth + 1, 0).getDate();
+    const byDay = {};
+    tasks.forEach(t => {
+        if (!t.due) return;
+        (byDay[t.due] ||= []).push(t);
+    });
+
+    let html = "";
+    for (let i = 0; i < first; i++) html += `<div class="day blank"></div>`;
+    for (let d = 1; d <= total; d++) {
+        const key = `${calYear}-${pad(calMonth + 1)}-${pad(d)}`;
+        const list = byDay[key] || [];
+        const cls = [
+            "day",
+            key === todayKey() ? "today" : "",
+            key === selectedDay ? "selected" : "",
+            list.length && list.every(t => t.done) ? "alldone" : ""
+        ].join(" ");
+        html += `<button class="${cls}" data-action="pick-day" data-day="${key}">${d}${list.length ? '<i class="dot"></i>' : ""}</button>`;
+    }
+    $("#calGrid").innerHTML = html;
+
+    // selected day list
+    const sel = parseKey(selectedDay);
+    $("#dayTitle").textContent = selectedDay === todayKey()
+        ? "Today"
+        : `${DAYS[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}`;
+    const dayTasks = sortTasks(tasks.filter(t => t.due === selectedDay));
+    $("#dayList").innerHTML = dayTasks.length
+        ? dayTasks.map(taskHTML).join("")
+        : `<li class="empty-msg">Nothing planned for this day.</li>`;
+
+    // upcoming
+    const up = sortTasks(tasks.filter(t => !t.done && t.due && t.due >= todayKey())).slice(0, 5);
+    $("#upcomingList").innerHTML = up.length
+        ? up.map(taskHTML).join("")
+        : `<li class="empty-msg">No upcoming tasks.</li>`;
+}
+
+/* =========================================================
+   NOTES
+   ========================================================= */
+const NOTE_COLORS = 5;
+let editingNoteId = null;
+let noteColor = 0;
+
+$("#noteColors").innerHTML = Array.from({ length: NOTE_COLORS }, (_, i) =>
+    `<button type="button" class="swatch c${i}" data-action="pick-color" data-color="${i}" aria-label="Colour ${i + 1}"></button>`
+).join("");
+
+function setNoteColor(i) {
+    noteColor = i;
+    $$("#noteColors .swatch").forEach(s => s.classList.toggle("active", Number(s.dataset.color) === i));
+}
+
+function renderNotes() {
+    const q = $("#noteSearch").value.trim().toLowerCase();
+    const list = [...notes]
+        .filter(n => !q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q))
+        .sort((a, b) => b.updated - a.updated);
+
+    $("#notesEmpty").style.display = notes.length ? "none" : "";
+    $("#notesGrid").innerHTML = list.map(n => `
+        <div class="note-card c${n.color}" data-id="${n.id}" data-action="edit-note">
+            <h4>${esc(n.title || "Untitled")}</h4>
+            <p>${esc(n.body)}</p>
+            <time>${prettyDate(keyOf(new Date(n.updated)))}</time>
+        </div>`).join("");
+}
+
+function openNoteModal(note) {
+    editingNoteId = note ? note.id : null;
+    $("#noteModalTitle").textContent = note ? "Edit note" : "New note";
+    $("#nTitle").value = note ? note.title : "";
+    $("#nBody").value = note ? note.body : "";
+    setNoteColor(note ? note.color : 0);
+    $("#nDelete").style.display = note ? "" : "none";
+    openModal("#noteModal");
+    setTimeout(() => $("#nTitle").focus(), 50);
+}
+
+$("#noteForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const title = $("#nTitle").value.trim();
+    const body = $("#nBody").value.trim();
+    if (!title && !body) { closeModals(); return; }
+
+    if (editingNoteId) {
+        Object.assign(notes.find(n => n.id === editingNoteId), { title, body, color: noteColor, updated: Date.now() });
+    } else {
+        notes.push({ id: uid(), title, body, color: noteColor, updated: Date.now() });
+    }
+    saveNotes();
+    closeModals();
+    renderAll();
+});
+
+$("#nDelete").addEventListener("click", () => {
+    notes = notes.filter(n => n.id !== editingNoteId);
+    saveNotes();
+    closeModals();
+    renderAll();
+});
+
+$("#noteSearch").addEventListener("input", renderNotes);
+
+/* =========================================================
+   PERSONAL TRACKERS
+   ========================================================= */
+function renderTrackers() {
+    const today = todayKey();
+    const month = today.slice(0, 7);
+    const monthTotal = spending
+        .filter(entry => entry.date && entry.date.startsWith(month))
+        .reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
+    const todayMinutes = screenLogs
+        .filter(entry => entry.date === today)
+        .reduce((sum, entry) => sum + Number(entry.minutes || 0), 0);
+    const currency = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" });
+    const hours = Math.floor(todayMinutes / 60);
+    const mins = todayMinutes % 60;
+
+    $("#spendingTotal").textContent = currency.format(monthTotal);
+    $("#screenTotal").textContent = hours ? `${hours} hr ${mins} min` : `${mins} min`;
+
+    const recentSpending = [...spending].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created).slice(0, 6);
+    $("#spendingList").innerHTML = recentSpending.length ? recentSpending.map(entry => `
+        <li class="tracker-entry"><div><strong>${esc(entry.category)}</strong><span>${esc(entry.date)}${entry.note ? ` · ${esc(entry.note)}` : ""}</span></div><strong>${currency.format(Number(entry.amount))}</strong><button class="tracker-remove" type="button" data-action="delete-spending" data-id="${esc(entry.id)}" aria-label="Delete spending entry">×</button></li>
+    `).join("") : '<li class="tracker-empty">No spending logged yet.</li>';
+
+    const recentScreen = [...screenLogs].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created).slice(0, 6);
+    $("#screenList").innerHTML = recentScreen.length ? recentScreen.map(entry => `
+        <li class="tracker-entry"><div><strong>${esc(entry.activity || "Screen time")}</strong><span>${esc(entry.date)}</span></div><strong>${Number(entry.minutes)} min</strong><button class="tracker-remove" type="button" data-action="delete-screen" data-id="${esc(entry.id)}" aria-label="Delete screen-time entry">×</button></li>
+    `).join("") : '<li class="tracker-empty">No screen time logged yet.</li>';
+}
+
+["#spendDate", "#screenDate"].forEach(selector => { $(selector).value = todayKey(); });
+
+$("#spendingForm").addEventListener("submit", e => {
+    e.preventDefault();
+    spending.push({
+        id: uid(), amount: Number($("#spendAmount").value), category: $("#spendCategory").value,
+        date: $("#spendDate").value, note: $("#spendNote").value.trim(), created: Date.now()
+    });
+    saveSpending();
+    e.currentTarget.reset();
+    $("#spendDate").value = todayKey();
+    renderTrackers();
+});
+
+$("#screenForm").addEventListener("submit", e => {
+    e.preventDefault();
+    screenLogs.push({
+        id: uid(), minutes: Number($("#screenMinutes").value), activity: $("#screenActivity").value.trim(),
+        date: $("#screenDate").value, created: Date.now()
+    });
+    saveScreenLogs();
+    e.currentTarget.reset();
+    $("#screenDate").value = todayKey();
+    renderTrackers();
+});
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+function openModal(sel) {
+    const m = $(sel);
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+}
+function closeModals() {
+    $$(".modal").forEach(m => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
+}
+$$(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
+
+/* =========================================================
+   REMINDERS, ALARM & NOTIFICATIONS
+   ========================================================= */
+let audioCtx = null;
+
+function beep(times = 3) {
+    try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        for (let i = 0; i < times; i++) {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "sine";
+            o.frequency.value = 880;
+            o.connect(g); g.connect(audioCtx.destination);
+            const t0 = audioCtx.currentTime + i * 0.45;
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+            o.start(t0); o.stop(t0 + 0.4);
+        }
+    } catch (e) { /* audio not available */ }
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+
+function remindAt(t) {
+    if (t.snoozeUntil) return t.snoozeUntil;
+    if (!t.due || t.remind === "" || t.remind == null) return null;
+    const due = new Date(`${t.due}T${t.time || "09:00"}:00`);
+    return due.getTime() - Number(t.remind) * 60000;
+}
+
+function ensureNotificationPermission() {
+    if (!("Notification" in window)) return;
+    if (Notification.permission === "default") {
+        Notification.requestPermission().then(updateBell).catch(() => {});
+    }
+}
+
+function updateBell() {
+    const on = "Notification" in window && Notification.permission === "granted";
+    $("#bellBtn").classList.toggle("on", on);
+    $("#bellBtn").title = on ? "Alerts are on" : "Turn on alerts";
+}
+
+$("#bellBtn").addEventListener("click", () => {
+    beep(1); // unlocks sound in the browser
+    if (!("Notification" in window)) {
+        toast("Alerts", "This browser doesn't support notifications. In-app alarms will still work while Scribbly is open.", "info", 4500);
+        return;
+    }
+    if (Notification.permission === "granted") {
+        toast("Alerts are on 🔔", "You'll get notifications and an alarm sound for your reminders.", "info", 3500);
+    } else if (Notification.permission === "denied") {
+        toast("Alerts blocked", "Allow notifications for this site in your browser settings.", "info", 4500);
+    } else {
+        Notification.requestPermission().then(p => { updateBell(); if (p === "granted") toast("Alerts are on 🔔", "Reminders will now notify you.", "info", 3000); });
+    }
+});
+
+function fireReminder(t) {
+    beep(3);
+    const when = t.due ? `${t.due === todayKey() ? "Today" : prettyDate(t.due)}${t.time ? " at " + prettyTime(t.time) : ""}` : "";
+    toast(`⏰ ${t.title}`, when || "Time to get this done!", "alarm", 0, t.id);
+
+    if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("Scribbly reminder", { body: `${t.title}${when ? " · " + when : ""}` }); } catch (e) { /* ignore */ }
+    }
+}
+
+function checkReminders() {
+    const now = Date.now();
+    let changed = false;
+    tasks.forEach(t => {
+        if (t.done || t.notified) return;
+        const at = remindAt(t);
+        if (at && at <= now) {
+            t.notified = true;
+            t.snoozeUntil = null;
+            changed = true;
+            fireReminder(t);
+        }
+    });
+    if (changed) { saveTasks(); renderAll(); }
+}
+
+/* ---------- toasts ---------- */
+function toast(title, text, type = "info", ms = 3500, taskId = null) {
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.innerHTML = `<b>${esc(title)}</b><p>${esc(text)}</p>` + (taskId
+        ? `<div class="acts">
+             <button class="main" data-toast="done">Done ✓</button>
+             <button data-toast="snooze">Snooze 10 min</button>
+             <button data-toast="close">Dismiss</button>
+           </div>` : "");
+    el.addEventListener("click", e => {
+        const act = e.target.dataset.toast;
+        if (!act) return;
+        const t = tasks.find(x => x.id === taskId);
+        if (act === "done" && t) { t.done = true; saveTasks(); renderAll(); }
+        if (act === "snooze" && t) { t.snoozeUntil = Date.now() + 10 * 60000; t.notified = false; saveTasks(); }
+        el.remove();
+    });
+    $("#toasts").appendChild(el);
+    if (ms) setTimeout(() => el.remove(), ms);
+}
+
+/* =========================================================
+   EVENTS (one handler for everything clickable)
+   ========================================================= */
+document.addEventListener("click", e => {
+    const tab = e.target.closest(".tab");
+    if (tab) return showPage(tab.dataset.page);
+
+    const chip = e.target.closest(".chip");
+    if (chip) {
+        filter = chip.dataset.filter;
+        $$(".chip").forEach(c => c.classList.toggle("active", c === chip));
+        return renderHome();
+    }
+
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    const action = el.dataset.action;
+    const taskEl = el.closest(".task");
+    const id = taskEl ? taskEl.dataset.id : null;
+    const task = id ? tasks.find(t => t.id === id) : null;
+
+    switch (action) {
+        case "new-task": openTaskModal(null); break;
+        case "new-task-day": openTaskModal(null, selectedDay); break;
+        case "new-reminder": openTaskModal(null, selectedDay); $("#tRemind").value = "0"; break;
+        case "edit-task": if (task) openTaskModal(task); break;
+        case "toggle": if (task) { task.done = !task.done; saveTasks(); renderAll(); } break;
+        case "star": if (task) { task.star = !task.star; saveTasks(); renderAll(); } break;
+        case "delete-task": if (task) deleteTask(task.id); break;
+        case "close-modal": closeModals(); break;
+        case "cal-prev": calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); break;
+        case "cal-next": calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); break;
+        case "pick-day": selectedDay = el.dataset.day; renderCalendar(); break;
+        case "new-note": openNoteModal(null); break;
+        case "edit-note": openNoteModal(notes.find(n => n.id === el.dataset.id)); break;
+        case "pick-color": setNoteColor(Number(el.dataset.color)); break;
+        case "delete-spending": spending = spending.filter(entry => entry.id !== el.dataset.id); saveSpending(); renderTrackers(); break;
+        case "delete-screen": screenLogs = screenLogs.filter(entry => entry.id !== el.dataset.id); saveScreenLogs(); renderTrackers(); break;
+    }
+});
+
+/* =========================================================
+   START
+   ========================================================= */
+function renderAll() {
+    renderHome();
+    renderCalendar();
+    renderNotes();
+    renderTrackers();
+}
+
+renderAll();
+updateBell();
+checkReminders();
+setInterval(checkReminders, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkReminders(); });
+  </script>
+</body>
 </html>
