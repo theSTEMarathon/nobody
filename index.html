@@ -17,6 +17,7 @@
           <button class="tab" data-page="calendar" type="button">Calendar</button>
           <button class="tab" data-page="notes" type="button">Notes</button>
           <button class="tab" data-page="trackers" type="button">Trackers</button>
+          <button class="tab" data-page="wrapped" type="button">Yearly wrap</button>
         </nav>
         <button class="bell-btn" id="bellBtn" type="button" aria-label="Notification settings" title="Turn on alerts">🔔</button>
       </div>
@@ -27,7 +28,7 @@
         <span class="welcome-eyebrow">A little help from Mr. Scribble</span>
         <h2 id="greeting">Hello!</h2>
         <p id="subGreeting"></p>
-        <div class="welcome-mascot" aria-label="Mr. Scribble, your friendly doodle mascot"><svg class="scribbly-mascot" viewBox="0 0 300 250" role="img" aria-label="Mr. Scribble, a smiling pastel doodle with a crown and checklist"><ellipse class="mascot-shadow" cx="145" cy="229" rx="91" ry="10"/><path class="mascot-star" d="m30 77 5-15 6 15 14 5-14 5-6 14-5-14-13-5Zm28 31 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z"/><g class="mascot-board" transform="rotate(12 247 148)"><rect x="218" y="91" width="57" height="100" rx="9"/><path d="M233 98v-7a7 7 0 0 1 14 0v7m11 0v-7a7 7 0 0 1 14 0v7"/><path class="board-check" d="m228 121 5 5 9-11m-14 28 5 5 9-11m-14 27 5 5 9-11"/><path class="board-line" d="M251 120h14m-14 28h14m-14 28h9"/><circle class="board-ring" cx="278" cy="145" r="6"/></g><path class="mascot-leg" d="m112 184-9 39m56-39 17 39"/><path class="mascot-foot" d="M102 221c-13-7-24-1-19 7 4 6 21 7 29 1m64-2c10-9 23-6 21 2-2 7-17 11-28 6"/><path class="scribble-line pink" d="M68 124C41 92 91 58 137 57c43-1 66 22 81 44M61 139C37 112 81 70 126 69c49-1 74 24 91 44M72 158c-25-21-9-62 40-82 49-20 84 5 101 26"/><path class="scribble-line blue" d="M72 103C94 68 153 51 195 73c31 17 31 47 8 68M57 145c26 23 53 21 81 10 32-13 57-10 72 8M84 178c26 14 56 6 78-5 20-10 36-10 49-1"/><path class="scribble-line sage" d="M56 129C68 94 106 68 151 63c35-4 62 13 69 35M69 163c13 20 43 27 72 16 31-12 52-30 78-24M82 94c25-29 67-41 96-30"/><path class="scribble-line pink" d="M74 116c-8-14 8-30 25-34 20-5 36 4 48-2 15-8 28-17 43-8 12 7 8 20 22 28m-143 42c-8-10-5-22 7-29m106 47c14 4 28-4 35-15M93 187c-7-7-5-16 4-22"/><path class="scribble-line blue" d="M66 121c6-12 16-20 28-25m-6 79c12 10 28 12 41 8m67-79c11 6 17 15 18 25m-35 57c13-2 24-8 31-16"/><path class="scribble-line sage" d="M83 89c13-12 28-18 43-20m52 1c12 2 21 8 29 17M62 149c-3 10 2 20 10 25m89 13c10-1 18-4 26-10"/><path class="mascot-body" d="M79 125c0-34 28-56 71-56s71 22 71 56-28 56-71 56-71-22-71-56Z"/><path class="scribble-line pink potato-stroke" d="M78 119c-5-16 8-33 27-39 12-12 31-16 46-9 16-8 36-3 45 10 18 2 30 16 27 31 11 12 10 27 1 38-1 17-15 28-30 28-13 12-31 11-44 3-15 8-33 4-42-7-17 3-30-8-30-23-12-8-11-25 0-35Z"/><path class="scribble-line blue potato-stroke" d="M74 124c-4-19 11-35 29-42 14-12 31-14 48-7 17-8 36-2 47 12 16 3 26 17 23 31 10 12 8 28-3 37-3 17-18 26-33 25-14 10-31 8-43 0-16 7-32 1-40-11-16 1-27-11-25-26-10-7-11-19-3-29Z"/><path class="scribble-line pink" d="M70 131c22-25 57-44 89-43 25 0 48 16 67 29M77 158c26-20 53-29 81-24 27 5 42 20 67 12M92 181c22-18 48-24 70-17"/><path class="scribble-line sage" d="M80 105c29-27 58-33 89-22 18 6 32 19 51 20M77 169c17 16 44 15 67 3 24-12 48-17 70-8"/><g class="scribble-extra" aria-hidden="true"><path class="pink" d="M69 111c-12-13-5-29 10-38 12-7 26-7 36-13m-56 57c-9-12-2-28 7-37m139 10c14-8 27 0 31 12 3 9-1 17-8 24m-157 46c-10 12-5 27 8 34 8 4 15 5 24 4m108-2c13 8 27 5 34-6 6-9 3-19-4-25"/><path class="blue" d="M78 81c15-13 32-18 47-17m60 5c14 2 27 9 35 19M58 135c-5 12-2 23 7 31m160-7c8 10 7 22-2 30-7 7-17 8-27 5"/><path class="sage" d="M89 65c14-9 28-13 43-13 10 0 18 2 26 5m-95 99c-4 12 2 23 14 28m136-82c8 8 10 18 6 27m-68 84c15 2 27-1 39-8"/></g><path class="mascot-crown" d="m101 53-10-18 19 8 7-26 12 22 17-15-1 26"/><circle class="mascot-eye" cx="131" cy="111" r="3.5"/><circle class="mascot-eye" cx="165" cy="109" r="3.5"/><path class="mascot-blush" d="m104 132-7 9m14-7-6 10m88-9 7 6"/><path class="mascot-smile" d="M137 128c5 8 14 11 23 4"/></svg><b>hi!</b></div>
+        <div class="mascot-parallax"><div class="welcome-mascot" aria-label="Mr. Scribble, your friendly doodle mascot"><svg class="scribbly-mascot" viewBox="0 0 300 250" role="img" aria-label="Mr. Scribble, a smiling pastel doodle with a crown and checklist"><ellipse class="mascot-shadow" cx="145" cy="229" rx="91" ry="10"/><path class="mascot-star" d="m30 77 5-15 6 15 14 5-14 5-6 14-5-14-13-5Zm28 31 3-8 3 8 8 3-8 3-3 8-3-8-8-3Z"/><g class="mascot-board" transform="rotate(12 247 148)"><rect x="218" y="91" width="57" height="100" rx="9"/><path d="M233 98v-7a7 7 0 0 1 14 0v7m11 0v-7a7 7 0 0 1 14 0v7"/><path class="board-check" d="m228 121 5 5 9-11m-14 28 5 5 9-11m-14 27 5 5 9-11"/><path class="board-line" d="M251 120h14m-14 28h14m-14 28h9"/><circle class="board-ring" cx="278" cy="145" r="6"/></g><path class="mascot-leg" d="m112 184-9 39m56-39 17 39"/><path class="mascot-foot" d="M102 221c-13-7-24-1-19 7 4 6 21 7 29 1m64-2c10-9 23-6 21 2-2 7-17 11-28 6"/><path class="scribble-line pink" d="M68 124C41 92 91 58 137 57c43-1 66 22 81 44M61 139C37 112 81 70 126 69c49-1 74 24 91 44M72 158c-25-21-9-62 40-82 49-20 84 5 101 26"/><path class="scribble-line blue" d="M72 103C94 68 153 51 195 73c31 17 31 47 8 68M57 145c26 23 53 21 81 10 32-13 57-10 72 8M84 178c26 14 56 6 78-5 20-10 36-10 49-1"/><path class="scribble-line sage" d="M56 129C68 94 106 68 151 63c35-4 62 13 69 35M69 163c13 20 43 27 72 16 31-12 52-30 78-24M82 94c25-29 67-41 96-30"/><path class="scribble-line pink" d="M74 116c-8-14 8-30 25-34 20-5 36 4 48-2 15-8 28-17 43-8 12 7 8 20 22 28m-143 42c-8-10-5-22 7-29m106 47c14 4 28-4 35-15M93 187c-7-7-5-16 4-22"/><path class="scribble-line blue" d="M66 121c6-12 16-20 28-25m-6 79c12 10 28 12 41 8m67-79c11 6 17 15 18 25m-35 57c13-2 24-8 31-16"/><path class="scribble-line sage" d="M83 89c13-12 28-18 43-20m52 1c12 2 21 8 29 17M62 149c-3 10 2 20 10 25m89 13c10-1 18-4 26-10"/><path class="mascot-body" d="M79 125c0-34 28-56 71-56s71 22 71 56-28 56-71 56-71-22-71-56Z"/><path class="scribble-line pink potato-stroke" d="M78 119c-5-16 8-33 27-39 12-12 31-16 46-9 16-8 36-3 45 10 18 2 30 16 27 31 11 12 10 27 1 38-1 17-15 28-30 28-13 12-31 11-44 3-15 8-33 4-42-7-17 3-30-8-30-23-12-8-11-25 0-35Z"/><path class="scribble-line blue potato-stroke" d="M74 124c-4-19 11-35 29-42 14-12 31-14 48-7 17-8 36-2 47 12 16 3 26 17 23 31 10 12 8 28-3 37-3 17-18 26-33 25-14 10-31 8-43 0-16 7-32 1-40-11-16 1-27-11-25-26-10-7-11-19-3-29Z"/><path class="scribble-line pink" d="M70 131c22-25 57-44 89-43 25 0 48 16 67 29M77 158c26-20 53-29 81-24 27 5 42 20 67 12M92 181c22-18 48-24 70-17"/><path class="scribble-line sage" d="M80 105c29-27 58-33 89-22 18 6 32 19 51 20M77 169c17 16 44 15 67 3 24-12 48-17 70-8"/><g class="scribble-extra" aria-hidden="true"><path class="pink" d="M69 111c-12-13-5-29 10-38 12-7 26-7 36-13m-56 57c-9-12-2-28 7-37m139 10c14-8 27 0 31 12 3 9-1 17-8 24m-157 46c-10 12-5 27 8 34 8 4 15 5 24 4m108-2c13 8 27 5 34-6 6-9 3-19-4-25"/><path class="blue" d="M78 81c15-13 32-18 47-17m60 5c14 2 27 9 35 19M58 135c-5 12-2 23 7 31m160-7c8 10 7 22-2 30-7 7-17 8-27 5"/><path class="sage" d="M89 65c14-9 28-13 43-13 10 0 18 2 26 5m-95 99c-4 12 2 23 14 28m136-82c8 8 10 18 6 27m-68 84c15 2 27-1 39-8"/></g><path class="mascot-crown" d="m101 53-10-18 19 8 7-26 12 22 17-15-1 26"/><circle class="mascot-eye" cx="131" cy="111" r="3.5"/><circle class="mascot-eye" cx="165" cy="109" r="3.5"/><path class="mascot-blush" d="m104 132-7 9m14-7-6 10m88-9 7 6"/><path class="mascot-smile" d="M137 128c5 8 14 11 23 4"/></svg><b>hi!</b></div></div>
       </div>
       <div class="stats" aria-label="Task totals">
         <div class="stat"><strong id="statPending">00</strong><span>To do</span></div>
@@ -111,6 +112,16 @@
           <ul class="tracker-list" id="screenList"></ul>
         </section>
       </div>
+    </section>
+
+    <section class="page wrapped-page" id="page-wrapped" aria-label="Yearly wrap">
+      <div class="wrapped-hero">
+        <div><span class="welcome-eyebrow">Your year, in a nutshell</span><h2 id="wrappedTitle">Your Yearly Wrap</h2><p id="wrappedSubtitle">A little look back at what you made happen.</p></div>
+        <label class="wrapped-year-label">Choose a year<select id="wrappedYear" aria-label="Choose year"></select></label>
+      </div>
+      <div class="wrapped-stats" id="wrappedStats"></div>
+      <section class="panel wrapped-highlight" id="wrappedHighlight"></section>
+      <section class="panel wrapped-months"><h3>Tasks completed each month</h3><div id="wrappedMonths" class="wrapped-month-grid"></div></section>
     </section>
   </main>
 
@@ -327,7 +338,7 @@ $("#taskForm").addEventListener("submit", e => {
         Object.assign(t, data);
         if (changed) { t.notified = false; t.snoozeUntil = null; }
     } else {
-        tasks.push({ id: uid(), done: false, star: false, notified: false, snoozeUntil: null, ...data });
+        tasks.push({ id: uid(), createdAt: Date.now(), done: false, star: false, notified: false, snoozeUntil: null, ...data });
     }
 
     saveTasks();
@@ -525,6 +536,66 @@ $("#screenForm").addEventListener("submit", e => {
 });
 
 /* =========================================================
+   YEARLY WRAP
+   ========================================================= */
+const wrapYearSelect = $("#wrappedYear");
+
+function wrapYears() {
+    const years = new Set([new Date().getFullYear()]);
+    tasks.forEach(t => {
+        if (t.completedAt) years.add(new Date(t.completedAt).getFullYear());
+        if (t.createdAt) years.add(new Date(t.createdAt).getFullYear());
+        if (t.due) years.add(Number(t.due.slice(0, 4)));
+    });
+    notes.forEach(n => { if (n.updated) years.add(new Date(n.updated).getFullYear()); });
+    spending.concat(screenLogs).forEach(entry => { if (entry.date) years.add(Number(entry.date.slice(0, 4))); });
+    return [...years].filter(Number.isFinite).sort((a, b) => b - a);
+}
+
+function renderWrapped() {
+    const years = wrapYears();
+    const currentSelection = Number(wrapYearSelect.value);
+    const year = years.includes(currentSelection) ? currentSelection : new Date().getFullYear();
+    wrapYearSelect.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
+    wrapYearSelect.value = String(year);
+
+    const completed = tasks.filter(t => {
+        const date = t.completedAt ? new Date(t.completedAt) : (t.done && t.due ? parseKey(t.due) : null);
+        return t.done && date && date.getFullYear() === year;
+    });
+    const yearSpending = spending.filter(e => e.date && e.date.startsWith(`${year}-`));
+    const yearScreen = screenLogs.filter(e => e.date && e.date.startsWith(`${year}-`));
+    const yearNotes = notes.filter(n => n.updated && new Date(n.updated).getFullYear() === year);
+    const spendTotal = yearSpending.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const minutesTotal = yearScreen.reduce((sum, e) => sum + Number(e.minutes || 0), 0);
+    const monthCounts = Array(12).fill(0);
+    completed.forEach(t => {
+        const date = t.completedAt ? new Date(t.completedAt) : parseKey(t.due);
+        monthCounts[date.getMonth()]++;
+    });
+    const bestMonthCount = Math.max(...monthCounts);
+    const bestMonth = bestMonthCount ? MONTHS[monthCounts.indexOf(bestMonthCount)] : "Not yet";
+    const currency = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" });
+
+    $("#wrappedTitle").textContent = `${year} Wrapped`;
+    $("#wrappedSubtitle").textContent = completed.length
+        ? `Look at everything you made happen in ${year}. ✨`
+        : `Your ${year} story is just getting started. ✨`;
+    $("#wrappedStats").innerHTML = `
+        <article class="wrapped-stat"><span>Tasks completed</span><strong>${completed.length}</strong><small>Little wins add up.</small></article>
+        <article class="wrapped-stat"><span>Money tracked</span><strong>${currency.format(spendTotal)}</strong><small>${yearSpending.length} spending entries</small></article>
+        <article class="wrapped-stat"><span>Screen time logged</span><strong>${Math.floor(minutesTotal / 60)}h ${minutesTotal % 60}m</strong><small>${yearScreen.length} check-ins</small></article>
+        <article class="wrapped-stat"><span>Notes captured</span><strong>${yearNotes.length}</strong><small>Ideas saved this year</small></article>`;
+    $("#wrappedHighlight").innerHTML = `<span class="wrapped-sparkle" aria-hidden="true">✦</span><div><span class="welcome-eyebrow">Your standout month</span><h3>${bestMonth}</h3><p>${bestMonthCount ? `${bestMonthCount} task${bestMonthCount === 1 ? "" : "s"} completed — look at you go!` : "Every fresh start counts. Here's to the wins ahead!"}</p></div>`;
+    const maxCount = Math.max(1, ...monthCounts);
+    $("#wrappedMonths").innerHTML = monthCounts.map((count, i) => `
+        <div class="wrapped-month"><div class="wrapped-bar-track"><i style="--bar-height:${Math.max(count ? 8 : 3, count / maxCount * 100)}%"></i></div><strong>${count}</strong><span>${MONTHS[i].slice(0, 3)}</span></div>
+    `).join("");
+}
+
+wrapYearSelect.addEventListener("change", renderWrapped);
+
+/* =========================================================
    MODALS
    ========================================================= */
 function openModal(sel) {
@@ -637,7 +708,7 @@ function toast(title, text, type = "info", ms = 3500, taskId = null) {
         const act = e.target.dataset.toast;
         if (!act) return;
         const t = tasks.find(x => x.id === taskId);
-        if (act === "done" && t) { t.done = true; saveTasks(); renderAll(); }
+        if (act === "done" && t) { t.done = true; t.completedAt = Date.now(); saveTasks(); renderAll(); }
         if (act === "snooze" && t) { t.snoozeUntil = Date.now() + 10 * 60000; t.notified = false; saveTasks(); }
         el.remove();
     });
@@ -671,7 +742,7 @@ document.addEventListener("click", e => {
         case "new-task-day": openTaskModal(null, selectedDay); break;
         case "new-reminder": openTaskModal(null, selectedDay); $("#tRemind").value = "0"; break;
         case "edit-task": if (task) openTaskModal(task); break;
-        case "toggle": if (task) { task.done = !task.done; saveTasks(); renderAll(); } break;
+        case "toggle": if (task) { task.done = !task.done; task.completedAt = task.done ? Date.now() : null; saveTasks(); renderAll(); } break;
         case "star": if (task) { task.star = !task.star; saveTasks(); renderAll(); } break;
         case "delete-task": if (task) deleteTask(task.id); break;
         case "close-modal": closeModals(); break;
@@ -694,6 +765,7 @@ function renderAll() {
     renderCalendar();
     renderNotes();
     renderTrackers();
+    renderWrapped();
 }
 
 renderAll();
@@ -701,6 +773,23 @@ updateBell();
 checkReminders();
 setInterval(checkReminders, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkReminders(); });
+
+const mascotStage = $(".welcome");
+const mascotParallax = $(".mascot-parallax");
+if (mascotStage && mascotParallax && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    mascotStage.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") return;
+        const bounds = mascotStage.getBoundingClientRect();
+        const x = ((e.clientX - bounds.left) / bounds.width - 0.5) * 12;
+        const y = ((e.clientY - bounds.top) / bounds.height - 0.5) * 10;
+        mascotParallax.style.setProperty("--parallax-x", `${x}px`);
+        mascotParallax.style.setProperty("--parallax-y", `${y}px`);
+    });
+    mascotStage.addEventListener("pointerleave", () => {
+        mascotParallax.style.setProperty("--parallax-x", "0px");
+        mascotParallax.style.setProperty("--parallax-y", "0px");
+    });
+}
   </script>
 </body>
 </html>
